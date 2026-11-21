@@ -1,0 +1,32 @@
+# private material - never published
+private/
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+
+# python / tooling
+__pycache__/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# data and build output
+data/
+*.parquet
+*.csv.gz
+target/
+dbt_packages/
+logs/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
