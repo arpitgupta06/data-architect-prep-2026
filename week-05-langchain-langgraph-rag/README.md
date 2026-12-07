@@ -1,4 +1,6 @@
-# Week 5 · Dec 21-27 · LangChain, LangGraph and RAG
+# Week 5 · Dec 25-29 (moved from Dec 21-27) · LangChain, LangGraph and RAG
+
+**Consolidation week.** Theory was covered by the GenAI thread in Weeks 2-4; this week is the DataTalk rebuild, evals, MCP and guardrails.
 
 Full theory list: see the roadmap doc, Week 5.
 
@@ -20,5 +22,8 @@ Full theory list: see the roadmap doc, Week 5.
 
 Write your answer in `architect-question.md`.
 
-## Chain-risk-copilot this week
-Agent/RAG layer on top of the gold layer: ask questions over blockchain data.
+## Sales & procurement platform this week
+Agent/RAG over the gold layer: questions on orders, suppliers, late invoices; eval set; guardrails.
+
+## Modeling decision (ADR)
+- [ ] Semantic layer for text-to-SQL over the gold layer -> `projects/sales-procurement-platform/decisions/`

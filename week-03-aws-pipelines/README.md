@@ -1,4 +1,4 @@
-# Week 3 · Dec 7-13 · AWS and data pipelines
+# Week 3 · Dec 13-19 (moved from Dec 7-13) · AWS and data pipelines
 
 Full theory list: see the roadmap doc, Week 3.
 
@@ -18,5 +18,11 @@ Full theory list: see the roadmap doc, Week 3.
 
 Write your answer in `architect-question.md`.
 
-## Chain-risk-copilot this week
-Ingestion from AWS public blockchain datasets, streaming, CDC, orchestration, IAM.
+## Sales & procurement platform this week
+Python order simulator -> Postgres -> Debezium -> Kafka -> S3 -> Snowpipe; Airflow DAG with backfill; late-arriving invoices; least-privilege IAM.
+
+## Modeling decision (ADR)
+- [ ] Event model for streaming and CDC: keys, ordering, late data -> `projects/sales-procurement-platform/decisions/`
+
+## GenAI thread (30 min/day)
+- [ ] LangGraph: StateGraph, reducers, conditional edges, checkpointers, interrupt

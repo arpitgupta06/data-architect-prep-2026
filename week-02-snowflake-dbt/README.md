@@ -1,4 +1,4 @@
-# Week 2 · Nov 30-Dec 6 · Snowflake and dbt
+# Week 2 · Dec 6-12 (moved from Nov 30 - Dec 6) · Snowflake and dbt
 
 Full theory list: see the roadmap doc, Week 2.
 
@@ -19,5 +19,11 @@ Full theory list: see the roadmap doc, Week 2.
 
 Write your answer in `architect-question.md`.
 
-## Chain-risk-copilot this week
-Load into Snowflake, build dbt layers, tests, snapshots, RBAC.
+## Sales & procurement platform this week
+Copy TPC-H sample data into your own database, build dbt bronze/silver/gold, snapshots for customer and vendor, tests, RBAC for sales, procurement, finance.
+
+## Modeling decision (ADR)
+- [ ] Snapshot vs incremental SCD2 for customer and vendor dimensions -> `projects/sales-procurement-platform/decisions/`
+
+## GenAI thread (30 min/day)
+- [ ] LangChain: LCEL, Runnables, tools, structured output, create_agent

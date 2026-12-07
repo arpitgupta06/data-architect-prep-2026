@@ -1,4 +1,4 @@
-# Week 4 · Dec 14-20 · Python, Docker and Terraform
+# Week 4 · Dec 20-24 (shortened, moved from Dec 14-20) · Python, Docker and Terraform
 
 Full theory list: see the roadmap doc, Week 4.
 
@@ -17,5 +17,11 @@ Full theory list: see the roadmap doc, Week 4.
 
 Write your answer in `architect-question.md`.
 
-## Chain-risk-copilot this week
-Containerize everything, provision infra with Terraform, add CI/CD.
+## Sales & procurement platform this week
+Containerize the stack, provision S3/IAM/Snowflake with Terraform, add CI/CD.
+
+## Modeling decision (ADR)
+- [ ] Schema for agent memory and vector metadata -> `projects/sales-procurement-platform/decisions/`
+
+## GenAI thread (30 min/day)
+- [ ] RAG: chunking, embeddings, hybrid search, reranking, vector store choice

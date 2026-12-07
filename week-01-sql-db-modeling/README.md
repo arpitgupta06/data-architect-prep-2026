@@ -1,4 +1,6 @@
-# Week 1 · Nov 23-29 · SQL, databases and data modeling
+# Week 1 · Nov 23 - Dec 5 · SQL, databases and data modeling
+
+**Weighting:** about 60% data modeling, 40% SQL and databases (modeling is the biggest gap, 2 -> 5).
 
 Full theory list: see the roadmap doc, Week 1.
 
@@ -17,5 +19,5 @@ Full theory list: see the roadmap doc, Week 1.
 
 Write your answer in `architect-question.md`.
 
-## Chain-risk-copilot this week
-Design the warehouse model for blocks, transactions, wallets, tokens. Decide grain + SCD types.
+## Sales & procurement platform this week
+Model orders, order lines, purchase orders, customers, vendors, materials. Decide the grain of each fact; star vs Data Vault vs OBT; SCD2 on customer credit category.
