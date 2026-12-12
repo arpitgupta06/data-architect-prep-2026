@@ -50,6 +50,26 @@ MERGE acts once per source row, but a changed customer needs TWO actions: close 
 a new one. The usual trick: feed MERGE the changed rows twice, once with the real key (to match and
 close) and once with a NULL key (never matches, so it inserts). Your two-statement version is clearer.
 
+## STG_CUSTOMER
+STG_CUSTOMER puts all the preparation of source data in one place, so the load only has to compare and write.
+
+```
+RAW.CUSTOMER  →  STG_CUSTOMER (view)  →  DIM_CUSTOMER
+ as received       cleaned + derived        history
+```
+
+### What it does for you
+- **Defines the logic once**. The TRIMs, the credit_category rules and the row_hash live in the view. Your procedure reads STG_CUSTOMER in the duplicate check, the close-out, the insert, the Type 1 update and the Type 6 update. Without the view you'd repeat the CASE and hash expressions in several of them, and if one copy drifted, hashes would stop matching and you'd get false new versions.
+- **Keeps RAW untouched**. RAW stays a copy of the source. If a rule is wrong, you fix the view and reload from the same raw data.
+- S**hields the load from source changes**. If the source renames C_ACCTBAL, you change the view, not the procedure.
+- **Lets you test the input first**. You can check for duplicate keys, NULL hashes and the category distribution before anything touches the dimension.
+
+To change the "High risk" threshold from `< 0 to < 500`, you edit one line in the view. The next load creates new versions for the affected customers.
+
+### Why a view and not a table
+1. It's always current: after you UPDATE RAW, the next load sees the change with no extra refresh step.
+2. It stores no data.
+3. With 150K rows, recomputing it is cheap.
 ---
 
 # Re-review (Dec 5, after fixes): 9.5/10

@@ -6,6 +6,7 @@ private/
 *.key
 *credentials*
 *secret*
+*.xlsx
 
 # python / tooling
 __pycache__/
