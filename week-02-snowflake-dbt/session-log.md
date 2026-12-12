@@ -96,3 +96,12 @@ Next: fix the -1 re-keying; Saturday: RBAC + masking policy design; Sunday: Week
 - Better test practice: zero-copy clone (CREATE DATABASE REVISION_DEV CLONE REVISION), run dbt against
   the clone, drop it after. No edits to RAW or the snapshot's history.
 - Still open from Dec 11: filter `lines` to the selected orders.
+
+## Dec 12 (Sat): Git workflow, PR template, merge strategy
+
+- PR template at `.github/pull_request_template.md` (simple, general). Not shown on the first PR because
+  GitHub reads templates only from `main`; paste once, auto-fills after merge. `.github` must NOT be git-ignored.
+- Multiple templates: `.github/PULL_REQUEST_TEMPLATE/*.md`, chosen via `&template=` in the URL or
+  `gh pr create --template`; no automatic branch matching.
+- PR titles: conventional commits `type(scope): summary`. Merge: Squash and merge (title becomes the commit).
+- Saved as `templates/git-pr-workflow.md`.
