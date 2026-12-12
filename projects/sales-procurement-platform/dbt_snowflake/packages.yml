@@ -1,0 +1,5 @@
+# dbt_utils panics on dbt-fusion 2.0.0-preview.175 ("Dependency not resolved in correct order").
+# Re-enable when on a Fusion build that loads packages, or on dbt-core:
+#   - package: dbt-labs/dbt_utils
+#     version: [">=1.3.0", "<2.0.0"]
+packages: []

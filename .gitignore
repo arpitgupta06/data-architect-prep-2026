@@ -6,6 +6,7 @@ private/
 *.key
 *credentials*
 *secret*
+*.xlsx
 
 # python / tooling
 __pycache__/
@@ -30,3 +31,7 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# job related
+cv/
+job-descriptions/

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: >
+      Customer dimension, one row per version (SCD2) plus the -1 unknown member.
+      Built on snap_customer. c_name is Type 1 (current value on every version),
+      current_credit_category is Type 6, effective_to is 9999-12-31 for the open row.
+    # Model-level checks live in tests/ (dbt_utils can't load on the installed Fusion build):
+    #   dim_customer_one_current_row.sql      exactly one is_current row per c_custkey
+    #   dim_customer_no_overlap_or_gap.sql    = dbt_utils.mutually_exclusive_ranges, gaps not_allowed
+    columns:
+      - name: customer_sk
+        description: Surrogate key of the version (dbt_scd_id); '-1' for the unknown member.
+        data_tests:
+          - unique
+          - not_null
+      - name: c_custkey
+        data_tests:
+          - not_null
+      - name: effective_from
+        data_tests:
+          - not_null
+      - name: effective_to
+        data_tests:
+          - not_null
+
+  - name: fct_order_line
+    description: >
+      One row per order line. customer_sk is the dim_customer version valid on the order date.
+    # tests/: fct_order_line_grain.sql (composite key), fct_order_line_reconciles.sql (vs source)
+    columns:
+      - name: l_orderkey
+        data_tests:
+          - not_null
+      - name: l_linenumber
+        data_tests:
+          - not_null
+      - name: customer_sk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_sk
