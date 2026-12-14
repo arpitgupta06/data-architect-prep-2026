@@ -96,3 +96,27 @@ Next: fix the -1 re-keying; Saturday: RBAC + masking policy design; Sunday: Week
 - Better test practice: zero-copy clone (CREATE DATABASE REVISION_DEV CLONE REVISION), run dbt against
   the clone, drop it after. No edits to RAW or the snapshot's history.
 - Still open from Dec 11: filter `lines` to the selected orders.
+
+## Dec 12 (Sat): Git workflow, PR template, merge strategy
+
+- PR template at `.github/pull_request_template.md` (simple, general). Not shown on the first PR because
+  GitHub reads templates only from `main`; paste once, auto-fills after merge. `.github` must NOT be git-ignored.
+- Multiple templates: `.github/PULL_REQUEST_TEMPLATE/*.md`, chosen via `&template=` in the URL or
+  `gh pr create --template`; no automatic branch matching.
+- PR titles: conventional commits `type(scope): summary`. Merge: Squash and merge (title becomes the commit).
+- Saved as `templates/git-pr-workflow.md`.
+
+## Dec 14 (Mon): review of rbac_masking.sql
+
+About 8/10. Notes: `hands-on/rbac_masking_review.md`.
+Fix: mask only sits on RAW (no non-finance reader, so it hides nothing); dbt create-or-replace drops
+column policies (post-hook / tag-based); CREATE OR REPLACE policy fails while attached; warehouse name.
+Architect points: policy checks an access role (AR_PII_..._UNMASK), admin PII visibility as a decision,
+governance role owns policies, dbt transformer role instead of SYSADMIN.
+
+## Dec 14 (Mon): RBAC re-review, 9.5/10
+
+All fixes + architect points done. Before running dbt as TR_DBT: transfer ownership of existing
+SYSADMIN-owned objects (snapshot must not be dropped). Consequences: masked tables are leaf models
+(mask applies to TR_DBT too); FR roles own nothing; make the mask check a dbt test; verify decimals.
+Notes appended to `hands-on/rbac_masking_review.md`. Next: PR, then Week 3 (IAM first).

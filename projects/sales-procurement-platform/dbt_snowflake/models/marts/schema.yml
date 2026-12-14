@@ -43,3 +43,14 @@ models:
               arguments:
                 to: ref('dim_customer')
                 field: customer_sk
+
+  - name: customer_balance
+    description: >
+      One row per customer with the current account balance. c_acctbal is masked (NULL) for every
+      role except those holding AR_PII_ACCTBAL_UNMASK. The mask is re-attached by a post-hook on
+      each build, because create or replace drops column policies.
+    columns:
+      - name: c_custkey
+        data_tests:
+          - unique
+          - not_null
