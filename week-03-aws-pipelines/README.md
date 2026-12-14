@@ -26,3 +26,15 @@ Python order simulator -> Postgres -> Debezium -> Kafka -> S3 -> Snowpipe; Airfl
 
 ## GenAI thread (30 min/day)
 - [ ] LangGraph: StateGraph, reducers, conditional edges, checkpointers, interrupt
+
+## Day-by-day (Dec 14-19)
+
+| Day | Focus | Output |
+| --- | --- | --- |
+| Mon 14 | IAM least privilege (5 service pairs, incl. Snowflake storage integration -> S3) | `iam/*.json` |
+| Tue 15 | CDC theory: query-based vs log-based, Postgres WAL + logical replication, Debezium event shape, snapshot mode, ordering, delivery guarantees. Docker compose: Postgres + Kafka + Kafka Connect (Debezium) | `notes/`, `hands-on/docker-compose.yml` |
+| Wed 16 | Python order simulator (inserts, updates, deletes) -> Debezium -> Kafka; inspect events; add a column (schema change) | `hands-on/simulator.py` |
+| Thu 17 | Kafka -> S3 -> Snowpipe -> RAW with `_loaded_at`; dbt staging: latest event per key, deletes, ingestion-time watermark (fixes late-arriving facts) | dbt models |
+| Fri 18 | Airflow DAG: run dbt, backfill, alerting | `orchestration/` |
+| Sat 19 | End-to-end mini build | demo |
+| Sun 20 | Week 3 mock (+ Week 2 topics) | `mock-review.md` |
