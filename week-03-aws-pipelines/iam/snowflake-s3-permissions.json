@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadCdcObjectsOnly",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::revision-raw-landing/cdc/*"
+    },
+    {
+      "Sid": "ListCdcFolderOnly",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::revision-raw-landing",
+      "Condition": {
+        "StringLike": { "s3:prefix": ["cdc/*"] }
+      }
+    },
+    {
+      "Sid": "FindBucketRegion",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": "arn:aws:s3:::revision-raw-landing"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ Goal: start applying on **Jan 1, 2027** with every skill revised, 10 project sto
 | --- | --- |
 | `00-tracker/` | Self-rating, weekly checkpoints, flashcards. Update every Sunday. |
 | `week-XX-*/` | One folder per week: `README.md` checklist, `notes/` (one file per day), `hands-on/` (code), `stories.md`, `mock-review.md`, `session-log.md` (summary of sessions with Claude) |
-| `projects/sales-procurement-platform/` | The revision's hands-on project (sales & procurement domain): what each week adds, ADRs, diagrams. |
+| `projects/sales-procurement-platform/` | The revision's hands-on project (sales & procurement domain): what each week adds, ADRs, diagrams, `rebuild.md` (new-account runbook). |
 | `story-bank/` | STAR stories, one file per story, plus the project inventory |
 | `system-design/` | The 8 design prompts; write your answer in each file |
 | `job-descriptions/` | Raw JDs (one file per company) + `jd-log.md` summary |
@@ -58,6 +58,20 @@ Week 1 ran to Dec 5, so the remaining weeks shift:
 | 6 | Mocks + launch prep | Dec 30-31, mocks continue Jan 1-7 |
 
 Week 1 carry-overs: 15 SQL problems (one a day in recall), EXPLAIN plans, star vs Data Vault vs OBT ADR.
+
+## Calendar update (Dec 22)
+
+Week 3 ran long, so Week 4 is folded into it (Docker/Terraform learned inside the CDC pipeline).
+
+| Dates | Focus |
+| --- | --- |
+| Dec 22 | Snowflake -> S3 storage integration (last IAM piece) |
+| Dec 23 | Debezium + Kafka + Postgres (docker compose), order simulator, change events |
+| Dec 24 | S3 -> Snowpipe -> RAW (_loaded_at); dbt latest-per-key, deletes, load-time watermark |
+| Dec 25-29 | Week 5: LangChain, LangGraph, RAG, DataTalk rebuild |
+| Dec 30-31 | Week 6: mocks + CV; mocks continue Jan 1-7 |
+
+Dropped: IAM exercises 3-4 (question bank instead), Airflow build (design discussion only), standalone Week 4.
 
 ## Weekends
 
