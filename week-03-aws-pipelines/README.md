@@ -1,4 +1,4 @@
-# Week 3 · Dec 13-19 (moved from Dec 7-13) · AWS and data pipelines
+# Week 3 · Dec 13-24 (extended Dec 22; includes Week 4 tools) · AWS and data pipelines
 
 Full theory list: see the roadmap doc, Week 3.
 
@@ -38,3 +38,13 @@ Python order simulator -> Postgres -> Debezium -> Kafka -> S3 -> Snowpipe; Airfl
 | Fri 18 | Airflow DAG: run dbt, backfill, alerting | `orchestration/` |
 | Sat 19 | End-to-end mini build | demo |
 | Sun 20 | Week 3 mock (+ Week 2 topics) | `mock-review.md` |
+
+## Re-plan (Dec 22)
+
+| Day | Focus |
+| --- | --- |
+| Tue 22 | Snowflake -> S3 storage integration (`iam/snowflake-s3-*.json`) |
+| Wed 23 | docker compose: Postgres + Kafka + Debezium; order simulator; inspect events; add a column |
+| Thu 24 | Kafka -> S3 -> Snowpipe -> RAW with `_loaded_at`; dbt latest-per-key, deletes, load-time watermark |
+
+Dropped: IAM Glue + ECS exercises (Notion questions instead), Airflow build (design discussion).

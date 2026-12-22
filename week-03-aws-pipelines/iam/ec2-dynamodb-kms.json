@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UseCustomerManagedKeyViaDynamoDBOnly",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Decrypt",
+        "kms:GenerateDataKey",
+        "kms:DescribeKey"
+      ],
+      "Resource": "arn:aws:kms:ap-south-1:111122223333:key/REPLACE-WITH-KEY-ID",
+      "Condition": {
+        "StringEquals": { "kms:ViaService": "dynamodb.ap-south-1.amazonaws.com" }
+      }
+    }
+  ]
+}

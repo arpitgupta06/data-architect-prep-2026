@@ -1,4 +1,6 @@
-# Week 4 · Dec 20-24 (shortened, moved from Dec 14-20) · Python, Docker and Terraform
+# Week 4 · FOLDED INTO WEEK 3 (Dec 22 re-plan) · Python, Docker and Terraform
+
+> Docker and Terraform are learned inside the Week 3 CDC pipeline (Dec 23-24). This folder stays for notes.
 
 Full theory list: see the roadmap doc, Week 4.
 
