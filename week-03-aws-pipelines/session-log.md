@@ -71,3 +71,56 @@ uses one IAM user per Snowflake account (shared by all its integrations), so the
 integrations. Adds: GetObjectVersion, temporary trust (0000), STORAGE_ALLOWED_LOCATIONS, USAGE on the
 integration, KMS. Bonus answer: auto-ingest = bucket event notification to Snowflake's SQS, not IAM.
 Notes: `iam/snowflake-s3_review.md`. IAM part of Week 3 complete.
+
+## Dec 22 (Tue): CDC docker compose (branch feature/cdc-debezium)
+
+- Created `projects/sales-procurement-platform/cdc/`: docker-compose.yml (Postgres 16 with wal_level=logical,
+  Kafka 3.9 KRaft single node, Debezium Connect 3.0, Kafka UI), .env.example, postgres/init/01_schema.sh
+  (sales schema, REPLICA IDENTITY FULL, publication dbz_publication, least-privilege debezium user, seed rows),
+  README. Root .gitattributes: *.sh eol=lf (CRLF breaks the init script on Windows).
+- Questions set: logical WAL, two listeners, healthchecks/depends_on, debezium user vs superuser, future tables.
+- Next: connectors/postgres-sales.json, register via REST, read change events.
+
+## Dec 22 (Tue): why Postgres, why WAL
+
+- Postgres = the operational source system (the orders app's OLTP database), like SAP in DQF.
+  CDC needs a live database where rows change; TPC-H in Snowflake is static and already analytical.
+- WAL = write-ahead log: every committed change is written to it first (durability, crash recovery,
+  replication). CDC reads it to get every insert/update/delete in commit order without scanning tables.
+  wal_level=logical decodes row-level changes; replication slot = bookmark; publication = which tables.
+
+## Dec 22 (Tue, evening): compose answers + stack healthy
+
+- Answers 1-5 all correct. Adds: with one listener, laptop clients get "kafka:9092" back from the bootstrap
+  and can't resolve it; depends_on only helps at startup (later restarts need retries); Snowflake's
+  equivalent of ALTER DEFAULT PRIVILEGES is FUTURE grants; Postgres 15+ `FOR TABLES IN SCHEMA sales`
+  makes the publication include new tables automatically.
+- docker compose ps: postgres, kafka, connect healthy; kafka-ui up.
+- Added connectors/postgres-sales.json (pgoutput, env config provider for the password, slot debezium_sales,
+  snapshot initial, decimals as strings, tombstones, heartbeat) + README section with register commands.
+
+## Dec 23 (Wed): change events, schema change, order simulator
+
+- Event anatomy: `op` r (snapshot read) / c / u / d; `before`/`after` (full before-image thanks to REPLICA
+  IDENTITY FULL); delete is followed by a tombstone (null value, same key, for log compaction);
+  order by `source.lsn`, not `updated_at` (app-set, forgettable, no value on deletes).
+- Schema change: `ALTER TABLE sales.orders ADD COLUMN channel` produced no event; the connector picked it up
+  from the next row (old rows' `before` shows `channel: null`). DDL isn't captured; publication has no
+  column list, so new columns flow, new tables don't.
+- Built `cdc/simulator/order_simulator.py` (psycopg2): weighted new order / status change / balance change /
+  line delete / new customer, one transaction each, `--rate --count --seed`.
+  Fixes after review: `--seed` also needs `setseed()` for Postgres `random()`; deletes only from `placed`
+  orders with more than one line. README has a simulator section.
+- Gotchas: Git Bash rewrites `/opt/...` paths in `docker exec` (set `MSYS_NO_PATHCONV=1`); PowerShell needs
+  backtick continuation.
+- Next: Kafka -> S3 (sink), Snowpipe, dbt staging for `channel`.
+
+## Dec 23 (Wed, evening): review notes (simulator about 8.5/10)
+
+- Why CDC when TPC-H is static: two separate sources. TPC-H = modeling at volume (already in Snowflake);
+  Postgres = the live orders app that CDC captures. Events land in their own RAW tables, kept apart from TPC-H.
+- Correction on LSN: it is assigned when the change is written to the WAL, not at commit. Debezium emits in
+  commit order, so LSNs can go backwards between different rows; latest-per-key by lsn is still safe.
+- ADD COLUMN with a DEFAULT sends no events for existing rows: the warehouse needs a backfill or new snapshot.
+- An order and its lines go to different topics, so a line can land before its order. Handle it in dbt.
+- Notes: `projects/sales-procurement-platform/cdc/simulator/order_simulator_review.md`. 5 questions in Notion.
