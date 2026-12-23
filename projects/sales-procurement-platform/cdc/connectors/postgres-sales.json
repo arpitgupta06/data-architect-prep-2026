@@ -1,0 +1,30 @@
+{
+  "name": "postgres-sales",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.dbname": "sales",
+    "database.user": "debezium",
+    "database.password": "${env:DEBEZIUM_PASSWORD}",
+
+    "topic.prefix": "sales",
+    "table.include.list": "sales.customers,sales.orders,sales.order_lines",
+
+    "publication.name": "dbz_publication",
+    "publication.autocreate.mode": "disabled",
+    "slot.name": "debezium_sales",
+
+    "snapshot.mode": "initial",
+    "decimal.handling.mode": "string",
+    "tombstones.on.delete": "true",
+    "heartbeat.interval.ms": "10000",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}
