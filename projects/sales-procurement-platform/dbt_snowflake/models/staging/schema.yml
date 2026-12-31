@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  # Duplicate Kafka offsets mean a file was loaded twice (a manual COPY next to the pipe, for example).
+  # The marts tolerate that (they keep the latest event per key), so this warns instead of failing.
+  - name: stg_cdc_customers
+    columns:
+      - name: kafka_offset
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: lsn
+        data_tests:
+          - not_null
+
+  - name: stg_cdc_order_lines
+    columns:
+      - name: kafka_offset
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: lsn
+        data_tests:
+          - not_null

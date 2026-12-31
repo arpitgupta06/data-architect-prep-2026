@@ -2,6 +2,7 @@
 private/
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *credentials*
@@ -35,3 +36,7 @@ Thumbs.db
 # job related
 cv/
 job-descriptions/
+
+# files that contain the AWS account ID
+projects/sales-procurement-platform/snowpipe/01_storage_integration.sql
+week-03-aws-pipelines/hands-on/external-integration.sql

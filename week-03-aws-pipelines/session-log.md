@@ -124,3 +124,24 @@ Notes: `iam/snowflake-s3_review.md`. IAM part of Week 3 complete.
 - ADD COLUMN with a DEFAULT sends no events for existing rows: the warehouse needs a backfill or new snapshot.
 - An order and its lines go to different topics, so a line can land before its order. Handle it in dbt.
 - Notes: `projects/sales-procurement-platform/cdc/simulator/order_simulator_review.md`. 5 questions in Notion.
+
+## Dec 30 (Wed): Kafka -> S3 -> Snowpipe landing (answers about 9/10)
+
+- New Snowflake trial in us-east-1; Terraform applied with its ARN and external ID, plus a write-only IAM user for the sink.
+- Aiven S3 sink added through a multi-stage Dockerfile; Kafka data now in a volume (offset reset + reused file
+  names = Snowpipe skips files for 14 days). `snowpipe/02` = RAW_CDC tables and pipes, `03` = checks.
+- Corrections: LSN is write position, not commit order (second time). Typed pipes drop a new column silently
+  rather than failing.
+- Next: set snowpipe_queue_arn and apply, run the checks, then dbt on RAW_CDC.
+- Notes: `projects/sales-procurement-platform/snowpipe/landing_review.md`.
+
+## Dec 31 (Thu): dbt on the change events (models 9.5/10, answers 9/10)
+
+- `dbt_snowflake`: stg_cdc_* views (one row per event) and cdc_*_current incremental tables (latest state per key,
+  deletes kept as is_deleted, watermark on loaded_at). This closes "late-arriving facts" from Week 2.
+- Offset check on order_lines: 0 gaps. Postgres row counts still to compare with 14 / 73 / 174.
+- Fixed in all three matches_events tests: bounded by the table's max(loaded_at), since staging is a live view.
+- Correction: loaded_at is the load START, so a slow file can appear behind the watermark. That's why there is a lookback.
+- Customers and order_lines models: tested on an emulator, not yet built in Snowflake.
+- Next: build twice, prove the mask, relationships tests, commit and PRs.
+- Notes: `projects/sales-procurement-platform/dbt_snowflake/models/marts/cdc_models_review.md`.

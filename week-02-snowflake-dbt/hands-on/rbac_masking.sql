@@ -67,6 +67,8 @@ grant role ar_revision_wh_use    to role fr_finance;
 grant role ar_revision_wh_use    to role tr_dbt;
 grant role ar_pii_acctbal_unmask to role fr_finance;   -- one GRANT per extra team that may see balances
 
+-- done till 24/12
+
 -- roll-up. NOT fr_finance (see header). Add it only if admins should see balances.
 grant role fr_sales          to role sysadmin;
 grant role fr_procurement    to role sysadmin;
@@ -80,12 +82,12 @@ grant role governance_admin  to role securityadmin;
 use role accountadmin;
 show users;
 
-select "name", "login_name" from table(result_scan(last_query_id()))
+select "name", 'login_name' from table(result_scan(last_query_id()))
 where "login_name" = current_user() or "name" = current_user();
 
 -- The user object is lowercase (created quoted), so the name must be double-quoted inside the string;
 -- unquoted, Snowflake upper-cases it to ARPITPRADEEPGUPTA and says the user doesn't exist.
-set me = '"arpitpradeepgupta"';
+set me = '"ARPITGUPTA"';
 use role accountadmin;
 grant role fr_sales      to user identifier($me);
 grant role fr_procurement to user identifier($me);

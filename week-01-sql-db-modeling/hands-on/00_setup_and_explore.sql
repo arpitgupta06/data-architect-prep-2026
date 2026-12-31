@@ -41,3 +41,15 @@ HAVING COUNT(*) > 1;
 SHOW TABLES IN SCHEMA SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL;
 DESC TABLE SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.STORE_SALES;
 SELECT * FROM SNOWFLAKE_SAMPLE_DATA.TPCDS_SF10TCL.CALL_CENTER LIMIT 10;
+
+
+-- Re-create SCD2 history (so the snapshot has more than one version)
+use role sysadmin;
+update revision.raw.customer set c_acctbal = -250.00 where c_custkey = 1;  -- Standard -> High risk
+update revision.raw.customer set c_acctbal = 9500.00 where c_custkey = 2;  -- Standard -> Preferred
+update revision.raw.customer set c_acctbal = 5000.00 where c_custkey = 3;  -- control: stays Preferred
+
+select * from revision.raw.customer where c_custkey = 3;
+
+-- select count(*) from revision.marts.fct_order_line;
+-- select count(*) from revision.raw.lineitem;
