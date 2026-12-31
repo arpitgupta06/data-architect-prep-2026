@@ -1,0 +1,11 @@
+provider "aws" {
+  region  = "us-east-1"
+  profile = "your-aws-profile" # CHANGE-ME: the AWS CLI profile Terraform should use
+
+  default_tags {
+    tags = {
+      project = "sales-procurement-platform"
+      owner   = "<owner-name>"
+    }
+  }
+}

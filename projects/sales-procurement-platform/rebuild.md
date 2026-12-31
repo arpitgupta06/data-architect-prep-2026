@@ -21,7 +21,7 @@ Written Dec 22 for the move from the first trial to a fresh one (trial ends ~Dec
 | --- | --- | --- |
 | Edition | **Enterprise** | Masking policies (column-level security) need Enterprise |
 | Cloud | **AWS** | Same cloud as the S3 landing bucket |
-| Region | **Asia Pacific (Mumbai), ap-south-1** | Same region as S3: no cross-region transfer for Snowpipe |
+| Region | **US East (Northern Virginia), us-east-1** | Same region as the S3 bucket. Mumbai was not offered at sign-up (Dec 24). Avoid Thailand: AWS keeps that region off by default |
 
 Record the account identifier (`<orgname>-<account_name>`) in your password manager, not in the repo.
 
@@ -74,8 +74,8 @@ Then `dbt build` again. Check: customers 1 and 2 have 2 versions, customer 3 has
 
 ## 5. Verify the rebuild (all must pass)
 
-- [ ] `dbt build`: 0 errors (the unknown-customer test may warn only if late-arriving rows exist)
-- [ ] `select count(*) from revision.marts.fct_order_line` = `select count(*) from revision.raw.lineitem` (~6,001,215)
+- [x] `dbt build`: 0 errors (the unknown-customer test may warn only if late-arriving rows exist)
+- [x] `select count(*) from revision.marts.fct_order_line` = `select count(*) from revision.raw.lineitem` (~6,001,215)
 - [ ] POLICY_REFERENCES lists CUSTOMER_BALANCE.C_ACCTBAL
 - [ ] FR_FINANCE sees real c_acctbal with cents; FR_SALES sees NULL
 - [ ] `show grants of role ar_pii_acctbal_unmask` -> FR_FINANCE only

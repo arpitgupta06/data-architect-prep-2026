@@ -138,3 +138,32 @@ Notes:
 - Deletes are rarer than the weight suggests: few orders are `placed` with more than one line, and an action
   that finds nothing to do is skipped.
 - It creates no tables. It needs `postgres/init/01_schema.sh` to have run. `docker compose down -v` resets the data.
+
+## Kafka -> S3 sink
+
+`connect/Dockerfile` adds the Aiven S3 sink plugin to the Debezium image. The connector `s3-landing` reads the three
+topics and writes gzipped JSON lines about once a minute (`offset.flush.interval.ms`, default 60 s):
+
+`cdc/<topic>/<yyyy>/<MM>/<dd>/<HH>/<partition>-<first offset>.jsonl.gz`
+
+Before: `terraform apply` in `infra/terraform`, then put the keys of the IAM user `kafka-s3-sink` in `.env`
+(see `.env.example`).
+
+```powershell
+docker compose up -d --build
+curl.exe -X POST -H "Content-Type: application/json" --data "@connectors/postgres-sales.json" http://localhost:8083/connectors
+curl.exe -X POST -H "Content-Type: application/json" --data "@connectors/s3-landing.json" http://localhost:8083/connectors
+curl.exe http://localhost:8083/connectors/s3-landing/status
+```
+
+| Setting | Why |
+| --- | --- |
+| `format.output.fields: key,value,offset,timestamp` | The offset proves nothing is missing and breaks ties when picking the latest event |
+| `format.output.fields.value.encoding: none` | The default is base64, which Snowflake can't query as JSON |
+| `transforms: dropTombstones` | Tombstones only matter for Kafka compaction. The `d` event before each one already carries the delete |
+| `${env:...}` | Keys come from `.env`, not from this repo |
+
+**Kafka data is now in the `kafkadata` volume.** Without it, `docker compose down` deleted the topics and offsets started
+again at 0. New files could then reuse old names, and Snowpipe skips a file name it has already loaded in the last
+14 days, even if the content changed. `docker compose down -v` still wipes everything: after that, empty `cdc/` and
+recreate the pipes and RAW_CDC tables.

@@ -1,0 +1,30 @@
+{
+  "name": "s3-landing",
+  "config": {
+    "connector.class": "io.aiven.kafka.connect.s3.AivenKafkaConnectS3SinkConnector",
+    "tasks.max": "1",
+    "topics": "sales.sales.customers,sales.sales.orders,sales.sales.order_lines",
+
+    "aws.access.key.id": "${env:S3_SINK_ACCESS_KEY_ID}",
+    "aws.secret.access.key": "${env:S3_SINK_SECRET_ACCESS_KEY}",
+    "aws.s3.bucket.name": "${env:S3_LANDING_BUCKET}",
+    "aws.s3.region": "us-east-1",
+
+    "file.name.template": "cdc/{{topic}}/{{timestamp:unit=yyyy}}/{{timestamp:unit=MM}}/{{timestamp:unit=dd}}/{{timestamp:unit=HH}}/{{partition}}-{{start_offset:padding=true}}.jsonl.gz",
+    "file.compression.type": "gzip",
+    "format.output.type": "jsonl",
+    "format.output.fields": "key,value,offset,timestamp",
+    "format.output.fields.value.encoding": "none",
+
+    "transforms": "dropTombstones",
+    "transforms.dropTombstones.type": "org.apache.kafka.connect.transforms.Filter",
+    "transforms.dropTombstones.predicate": "isTombstone",
+    "predicates": "isTombstone",
+    "predicates.isTombstone.type": "org.apache.kafka.connect.transforms.predicates.RecordIsTombstone",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}

@@ -54,3 +54,68 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: cdc_orders_current
+    description: >
+      One row per order from the Postgres app, in its latest state by source LSN.
+      Deleted orders are kept with is_deleted = true, so a late older event can't bring them back.
+    # tests/cdc_orders_current_matches_events.sql: same result as a full recomputation from all events
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          # warn, not error: the customer's file can load after the order's (Snowpipe is unordered)
+          - relationships:
+              config:
+                severity: warn
+              arguments:
+                to: ref('cdc_customers_current')
+                field: customer_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'paid', 'shipped', 'cancelled']
+
+  - name: cdc_customers_current
+    description: >
+      One row per customer from the Postgres app, in its latest state by source LSN.
+      Deleted customers are kept with is_deleted = true. account_bal is masked (NULL) for every role
+      except those holding AR_PII_ACCTBAL_UNMASK; a post-hook (with FORCE) re-attaches the policy on each build.
+    # tests/cdc_customers_current_matches_events.sql: same result as a full recomputation from all events
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: segment
+        data_tests:
+          - accepted_values:
+              config:
+                severity: warn
+              arguments:
+                values: ['BUILDING', 'AUTOMOBILE', 'MACHINERY', 'HOUSEHOLD']
+
+  - name: cdc_order_lines_current
+    description: >
+      One row per order line (order_id, line_number) from the Postgres app, in its latest state by source LSN.
+      Deleted lines are kept with is_deleted = true, so a late older event can't bring them back.
+    # tests/cdc_order_lines_current_matches_events.sql: same result as a full recomputation from all events
+    # tests/cdc_order_lines_current_one_row_per_line.sql: the two-column key is unique
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          # warn, not error: a line can land before its order (different topics, no ordering between them)
+          - relationships:
+              config:
+                severity: warn
+              arguments:
+                to: ref('cdc_orders_current')
+                field: order_id
+      - name: line_number
+        data_tests:
+          - not_null

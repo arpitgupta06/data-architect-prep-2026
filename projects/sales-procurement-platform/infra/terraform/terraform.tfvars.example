@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+bucket_name = "revision-raw-landing-CHANGE-ME"
+
+# First apply: placeholders (your own account root + dummy external ID), as in the Snowflake setup guide.
+# After CREATE STORAGE INTEGRATION + DESC INTEGRATION, put the real values here and apply again.
+snowflake_iam_user_arn = "arn:aws:iam::111122223333:root"
+snowflake_external_id  = "0000"

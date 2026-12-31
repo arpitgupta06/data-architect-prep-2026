@@ -22,3 +22,15 @@ sources:
               - not_null
       - name: lineitem
         description: One row per order line (l_orderkey, l_linenumber)
+
+  - name: revision_raw_cdc
+    description: Debezium change events loaded by Snowpipe (snowpipe/02_landing_and_pipes.sql); append-only
+    database: REVISION
+    schema: RAW_CDC
+    tables:
+      - name: customers
+        description: One row per change event on sales.customers
+      - name: orders
+        description: One row per change event on sales.orders
+      - name: order_lines
+        description: One row per change event on sales.order_lines
